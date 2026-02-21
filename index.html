@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>比率計算スタジオ | 増減率・変化額</title>
+  <meta name="description" content="増減率や変化額をすばやく計算できる、シンプルで使いやすい日本語ツール。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232f4cff'/%3E%3Cstop offset='1' stop-color='%23ff4d8d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230d1526'/%3E%3Cpath d='M14 44h9V20h-9v24zm14 0h9V30h-9v14zm14 0h9V14h-9v30z' fill='url(%23g)'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__inner">
+      <p class="eyebrow">Percent Change Studio</p>
+      <h1>比率計算スタジオ</h1>
+      <p class="lead">増減率・変化額・目標値を、見やすく素早く計算。</p>
+    </div>
+  </header>
+
+  <main class="container" id="app">
+    <section class="card" aria-labelledby="s1-title">
+      <h2 id="s1-title">1) 旧値 + 新値 → 変化額 / 変化率</h2>
+      <form id="form-diff" class="calc-form" novalidate>
+        <label>旧値
+          <input id="diff-old" type="number" inputmode="decimal" step="any" required placeholder="例: 120" />
+        </label>
+        <label>新値
+          <input id="diff-new" type="number" inputmode="decimal" step="any" required placeholder="例: 150" />
+        </label>
+        <div class="actions">
+          <button type="submit">計算する</button>
+          <button type="button" class="ghost" data-clear="form-diff">クリア</button>
+        </div>
+        <p class="error" id="diff-error" aria-live="polite"></p>
+      </form>
+      <div class="result" id="diff-result" hidden>
+        <p>変化額: <strong id="diff-amount"></strong> <button class="copy" data-copy="diff-amount">コピー</button></p>
+        <p>変化率: <strong id="diff-rate"></strong> <button class="copy" data-copy="diff-rate">コピー</button></p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="s2-title">
+      <h2 id="s2-title">2) 旧値 + 変化率 → 新値</h2>
+      <form id="form-new-from-old" class="calc-form" novalidate>
+        <label>旧値
+          <input id="o2n-old" type="number" inputmode="decimal" step="any" required placeholder="例: 1000" />
+        </label>
+        <label>変化率 (%)
+          <input id="o2n-rate" type="number" inputmode="decimal" step="any" required placeholder="例: 12.5 / -8" />
+        </label>
+        <div class="actions">
+          <button type="submit">計算する</button>
+          <button type="button" class="ghost" data-clear="form-new-from-old">クリア</button>
+        </div>
+        <p class="error" id="o2n-error" aria-live="polite"></p>
+      </form>
+      <div class="result" id="o2n-result" hidden>
+        <p>新値: <strong id="o2n-value"></strong> <button class="copy" data-copy="o2n-value">コピー</button></p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="s3-title">
+      <h2 id="s3-title">3) 新値 + 変化率 → 旧値</h2>
+      <form id="form-old-from-new" class="calc-form" novalidate>
+        <label>新値
+          <input id="n2o-new" type="number" inputmode="decimal" step="any" required placeholder="例: 1120" />
+        </label>
+        <label>変化率 (%)
+          <input id="n2o-rate" type="number" inputmode="decimal" step="any" required placeholder="例: 12 / -5" />
+        </label>
+        <div class="actions">
+          <button type="submit">計算する</button>
+          <button type="button" class="ghost" data-clear="form-old-from-new">クリア</button>
+        </div>
+        <p class="error" id="n2o-error" aria-live="polite"></p>
+      </form>
+      <div class="result" id="n2o-result" hidden>
+        <p>旧値: <strong id="n2o-value"></strong> <button class="copy" data-copy="n2o-value">コピー</button></p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="s4-title">
+      <h2 id="s4-title">4) 現在値から目標値（増加/減少）</h2>
+      <form id="form-target" class="calc-form" novalidate>
+        <label>現在値
+          <input id="target-current" type="number" inputmode="decimal" step="any" required placeholder="例: 500" />
+        </label>
+        <label>目標変化率 (%)
+          <input id="target-rate" type="number" inputmode="decimal" step="any" required placeholder="例: 20 / -15" />
+        </label>
+        <div class="actions">
+          <button type="submit">計算する</button>
+          <button type="button" class="ghost" data-clear="form-target">クリア</button>
+        </div>
+        <p class="error" id="target-error" aria-live="polite"></p>
+      </form>
+      <div class="result" id="target-result" hidden>
+        <p>目標値: <strong id="target-value"></strong> <button class="copy" data-copy="target-value">コピー</button></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>⌘/Ctrl + C でコピーしやすいよう、結果は選択可能です。</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
